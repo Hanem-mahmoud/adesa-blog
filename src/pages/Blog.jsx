@@ -7,10 +7,10 @@ export default function Blog() {
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState("الكل")
   const [search, setSearch] = useState("")
-  let limit = 4;
-
-  const searchData = posts.filter((post)=>{return post.title.includes(search) || post.category.includes(search)});
+  const [view,setView] = useState("grid")
+  let limit = 6;
   const filteration = posts.filter((post)=>{return category==="الكل" || post.category ===category});
+  const searchData = filteration.filter((post)=>{return post.title.includes(search) || post.category.includes(search)});
   const displayData = search ? searchData : filteration;
   useEffect(() => {
     getPosts().then((data) => {
@@ -111,13 +111,15 @@ export default function Blog() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-36.5 bg-black">
                 <div className="mb-8 flex items-center justify-between">
                   <p className="text-neutral-400">
-                    عرض <span className="font-bold text-white">{category.length}</span> مقالات
+                    عرض <span className="font-bold text-white">{displayData.length}</span> مقالات
                   </p>
                   <div className="flex items-center gap-2">
                     <div className="flex items-center bg-[#161616] border border-[#262626] rounded-xl p-1">
                       <button
-                        className="p-2 rounded-lg transition-all duration-300 bg-orange-500 text-white"
+                        className={`p-2 rounded-lg transition-all duration-300 hover:text-white ${view ==="grid" ?"bg-orange-500 text-white" : "text-[#A1A1A1]"}`}
                         title="عرض شبكي"
+                         onClick={_=>{return setView("grid")}}
+
                       >
                         <svg
                           className="w-5 h-5"
@@ -134,8 +136,10 @@ export default function Blog() {
                         </svg>
                       </button>
                       <button
-                        className="p-2 rounded-lg transition-all duration-300 text-neutral-400 hover:text-white"
+                        className={`p-2 rounded-lg transition-all duration-300 hover:text-white ${view ==="list" ?"bg-orange-500 text-white" : "text-[#A1A1A1]"}`}
                         title="عرض قائمة"
+                        onClick={_=>{return setView("list")}}
+
                       >
                         <svg
                           className="w-5 h-5"
@@ -154,15 +158,15 @@ export default function Blog() {
                     </div>
                   </div>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className={view==="grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-8" :"flex flex-col gap-10" }>
                   { displayData.slice((page - 1) * limit, page * limit).map((post) => {
                     return (
                       <article
-                        className="group card overflow-hidden rounded-3xl"
+                        className="group card overflow-hidden rounded-3xl "
                         style={{ animationDelay: "0ms" }}
                       >
                         <Link
-                          className="block"
+                          className={view === "grid" || "flex"}
                           to={`/blog/details/${post.id}`}
                           data-discover="true"
                         >
@@ -179,7 +183,7 @@ export default function Blog() {
                               </span>
                             </div>
                           </div>
-                          <div className="p-6">
+                          <div className={`p-6 bg-[#161616] ${view === "grid" || "w-full " }`}>
                             <div className="flex items-center gap-3 text-sm text-neutral-500 mb-3">
                               <span className="flex items-center gap-1">
                                 <svg
@@ -265,40 +269,24 @@ export default function Blog() {
                     </svg>
                   </button>
                   <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => setPage(1)}
-                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page === 1 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
-                    >
-                      1
-                    </button>
-                    <button
-                      onClick={() => setPage(2)}
-                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page === 2 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
-                    >
-                      2
-                    </button>
-                    <button
-                      onClick={() => setPage(3)}
-                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page === 3 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
-                    >
-                      3
-                    </button>
-                    <button
-                      onClick={() => setPage(4)}
-                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page === 4 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
-                    >
-                      4
-                    </button>
-                    <button
-                      onClick={() => setPage(5)}
-                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page === 5 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
-                    >
-                      5
-                    </button>
-                  </div>
+                   
+                   {Array.from({length:Math.ceil(displayData.length/limit)}).map((_,index)=>{
+                  return(
                   <button
+                      onClick={() => setPage(index+1)}
+                      className={`min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 ${page===index+1 ? "bg-linear-to-r from-orange-500 to-orange-600 text-white" : "bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/50 hover:text-white"}`}
+                    >
+                      {index+1}
+                    </button>
+                  )
+                })
+                }
+                  </div>
+             
+
+                     <button
                     onClick={() => setPage(page + 1)}
-                    disabled={page === Math.ceil(posts.length / limit)}
+                    disabled={page >= Math.ceil(posts.length / limit)}
                     className="p-3 rounded-xl border transition-all duration-300 bg-[#161616] border-[#262626] text-white hover:border-orange-500/50 hover:bg-[#1a1a1a]"
                   >
                     <svg
@@ -317,7 +305,7 @@ export default function Blog() {
                   </button>
                 </div>
                 <p className="text-center text-neutral-500 mt-4 text-sm">
-                  صفحة 1 من 5
+               صفحة{page} من{Math.ceil(displayData.length/limit)}
                 </p>
               </div>
             </div>
