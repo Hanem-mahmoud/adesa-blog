@@ -6,7 +6,7 @@ function BlogDetails() {
   const { id } = useParams();
   const [posts, setPosts] = useState([]);
 
-  // 1) الأول نجيب الداتا
+  
   useEffect(() => {
     getPosts().then((data) => {
       setPosts(data.posts);
@@ -373,7 +373,7 @@ const sections = parts.slice(1);
                     </div>
                   </div>
                 </div>
-                <div className="p-6 bg-gradient-to-br from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20">
+                <div className="p-6 bg-linear-to-br from-orange-500/10 to-yellow-500/5 rounded-2xl border border-orange-500/20">
                   <div className="text-center">
                     <div className="w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                       <i className="fa-solid fa-envelope text-orange-500 text-xl" />
@@ -421,105 +421,45 @@ const sections = parts.slice(1);
               </a>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Link
+        {posts.filter((post)=> post.id != id).slice(0,3).map((item)=> {
+          return   <>
+          <Link
                 className="group relative bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] hover:border-orange-500/30 transition-all duration-500"
-                to={`/blog/details/${post.id}`}
+                to={`/blog/details/${item.id}`}
                 data-discover="true"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
                     alt="تصوير الليل والنجوم: دليلك لالتقاط سماء الليل"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=400&fit=crop"
+                    src={item.image}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-[#111111] to-transparent" />
                   <span className="absolute top-4 right-4 px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full">
-                    إضاءة
+                    {item.category}
                   </span>
                 </div>
                 <div className="p-5">
                   <h3 className="font-bold text-white group-hover:text-orange-500 transition-colors line-clamp-2 mb-3">
-                    تصوير الليل والنجوم: دليلك لالتقاط سماء الليل
+                     {item.title}
                   </h3>
                   <div className="flex items-center justify-between text-sm text-neutral-500">
                     <span className="flex items-center gap-2">
                       <img
                         alt="خالد الفيصل"
                         className="w-6 h-6 rounded-full"
-                        src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=face"
+                        src={item.author.avatar}
                       />
-                      خالد الفيصل
+                        {item.author.name}
                     </span>
-                    <span>11 دقائق للقراءة</span>
+                    <span>{item.readTime}</span>
                   </div>
                 </div>
               </Link>
-              <Link
-                className="group relative bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] hover:border-orange-500/30 transition-all duration-500"
-                to={`/blog/details/${post.id}`}
-                data-discover="true"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    alt="التعريض الطويل: كيف تصور الحركة والزمن"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&h=400&fit=crop"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent" />
-                  <span className="absolute top-4 right-4 px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full">
-                    إضاءة
-                  </span>
-                </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-white group-hover:text-orange-500 transition-colors line-clamp-2 mb-3">
-                    التعريض الطويل: كيف تصور الحركة والزمن
-                  </h3>
-                  <div className="flex items-center justify-between text-sm text-neutral-500">
-                    <span className="flex items-center gap-2">
-                      <img
-                        alt="باسم المصري"
-                        className="w-6 h-6 rounded-full"
-                        src="https://images.unsplash.com/photo-1583195764036-6dc248ac07d9?w=100&h=100&fit=crop&crop=face"
-                      />
-                      باسم المصري
-                    </span>
-                    <span>8 دقائق للقراءة</span>
-                  </div>
-                </div>
-              </Link>
-              <Link
-                className="group relative bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] hover:border-orange-500/30 transition-all duration-500"
-                to={`/blog/details/${post.id}`}
-                data-discover="true"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    alt="أساسيات التصوير بالفلاش: تحكم كامل في الإضاءة"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&h=400&fit=crop"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent" />
-                  <span className="absolute top-4 right-4 px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full">
-                    إضاءة
-                  </span>
-                </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-white group-hover:text-orange-500 transition-colors line-clamp-2 mb-3">
-                    أساسيات التصوير بالفلاش: تحكم كامل في الإضاءة
-                  </h3>
-                  <div className="flex items-center justify-between text-sm text-neutral-500">
-                    <span className="flex items-center gap-2">
-                      <img
-                        alt="ماجد القحطاني"
-                        className="w-6 h-6 rounded-full"
-                        src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=100&h=100&fit=crop&crop=face"
-                      />
-                      ماجد القحطاني
-                    </span>
-                    <span>8 دقائق للقراءة</span>
-                  </div>
-                </div>
-              </Link>
+              </>
+        })}
+
+      
             </div>
           </div>
         </div>
